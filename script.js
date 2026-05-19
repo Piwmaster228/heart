@@ -1,8 +1,6 @@
 var c = document.getElementById('alx');
-
 var b = document.body;
 var a = c.getContext('2d');
-
 
 e = [];
 h = [];
@@ -13,17 +11,25 @@ R = Math.random;
 C = Math.cos;
 Y = 6.3;
 
-for (i = 0; i < Y ; i += 0.2)
-    h.push([WIDTH / 2  + 210 * Math.pow(Math.sin(i), 3),
-        HEIGHT / 2  + 13 * -(15 * C(i) - 5 * C(2 * i) - 2 * C(3 * i) - C(4 * i))]);
+function buildHeart() {
+    h = [];
+    var scale = Math.min(WIDTH / 800, HEIGHT / 600);
+    scale = Math.min(Math.max(scale, 0.45), 1.4);
 
-for (i = 0; i < Y  ; i += 0.4)
-    h.push([WIDTH / 2  + 150 * Math.pow(Math.sin(i), 3),
-        HEIGHT / 2  + 9 * -(15 * C(i) - 5 * C(2 * i) - 2 * C(3 * i) - C(4 * i))]);
+    for (i = 0; i < Y; i += 0.2)
+        h.push([WIDTH / 2 + 210 * scale * Math.pow(Math.sin(i), 3),
+            HEIGHT / 2 + 13 * scale * -(15 * C(i) - 5 * C(2 * i) - 2 * C(3 * i) - C(4 * i))]);
 
-for (i = 0; i < Y  ; i += 0.8)
-    h.push([WIDTH / 2  + 90 * Math.pow(Math.sin(i), 3),
-        HEIGHT / 2  + 5 * -(15 * C(i) - 5 * C(2 * i) - 2 * C(3 * i) - C(4 * i))]);
+    for (i = 0; i < Y; i += 0.4)
+        h.push([WIDTH / 2 + 150 * scale * Math.pow(Math.sin(i), 3),
+            HEIGHT / 2 + 9 * scale * -(15 * C(i) - 5 * C(2 * i) - 2 * C(3 * i) - C(4 * i))]);
+
+    for (i = 0; i < Y; i += 0.8)
+        h.push([WIDTH / 2 + 90 * scale * Math.pow(Math.sin(i), 3),
+            HEIGHT / 2 + 5 * scale * -(15 * C(i) - 5 * C(2 * i) - 2 * C(3 * i) - C(4 * i))]);
+}
+
+buildHeart();
 
 for (i = 0; i < v;) {
     x = R() * WIDTH;
@@ -44,7 +50,7 @@ for (i = 0; i < v;) {
         F: 0.2 * R() + 0.7,
         f: "hsla(" + ~~H + "," + ~~S + "%," + ~~B + "%,.1)"
     };
-    e[i++] = f
+    e[i++] = f;
 }
 
 function path(d) {
@@ -52,8 +58,9 @@ function path(d) {
     a.beginPath();
     a.arc(d.x, d.y, d.R, 0, Y, 1);
     a.closePath();
-    a.fill()
+    a.fill();
 }
+
 setInterval(function () {
     a.fillStyle = "rgba(0,0,0,.2)";
     a.fillRect(0, 0, WIDTH, HEIGHT);
@@ -64,7 +71,7 @@ setInterval(function () {
         D = u.x - q[0];
         E = u.y - q[1];
         G = Math.sqrt(D * D + E * E);
-        10 > G && (0.95 < R() ? u.q = ~~ (R() * v) : (0.99 < R() && (u.D *= -1), u.q += u.D, u.q %= v, 0 > u.q && (u.q += v)));
+        10 > G && (0.95 < R() ? u.q = ~~(R() * v) : (0.99 < R() && (u.D *= -1), u.q += u.D, u.q %= v, 0 > u.q && (u.q += v)));
         u.X += -D / G * u.S;
         u.Y += -E / G * u.S;
         u.x += u.X;
@@ -72,7 +79,12 @@ setInterval(function () {
         path(u);
         u.X *= u.F;
         u.Y *= u.F;
-        for (k = 0; k < v - 1;) T = f[k], N = f[++k], N.x -= 0.7 * (N.x - T.x), N.y -= 0.7 * (N.y - T.y), path(N)
+        for (k = 0; k < v - 1;) T = f[k], N = f[++k], N.x -= 0.7 * (N.x - T.x), N.y -= 0.7 * (N.y - T.y), path(N);
     }
 }, 25);
 
+window.addEventListener('resize', function () {
+    WIDTH = c.width = innerWidth;
+    HEIGHT = c.height = innerHeight;
+    buildHeart();
+});
